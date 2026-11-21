@@ -50,7 +50,7 @@
   h3 { font-size: 12.5px; font-weight: bold; color: #4338ca; margin-top: 14px; margin-bottom: 4px; page-break-after: avoid; }
   p { margin: 6px 0; }
   
-  .code-path { font-family: 'Courier New', monospace; font-size: 11px; color: #64748b; margin-bottom: 4px; }
+  .code-path { font-family: 'Courier New', monospace; font-size: 11px; font-weight: bold; color: #64748b; margin-top: 10px; margin-bottom: 2px; }
   pre {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -63,7 +63,7 @@
     page-break-inside: avoid;
     white-space: pre-wrap;
     word-break: break-all;
-    margin: 4px 0 14px;
+    margin: 4px 0 16px;
   }
   .img-card {
     text-align: center;
@@ -83,7 +83,6 @@
     font-style: italic;
     margin-top: 6px;
   }
-  .page-break { page-break-after: always; }
 </style>
 </head>
 <body>
@@ -110,9 +109,9 @@
   <table class="tbl-cand">
     <tr><td>Submitted by:</td><td><b>ANSHIKA JAISWAL</b></td></tr>
     <tr><td>University Roll Number:</td><td>23003201450014</td></tr>
-    <tr><td>Project Guide:</td><td>Mrs. Charshini Bandreddi / Faculty Guide</td></tr>
+    <tr><td>Project Guide:</td><td>Mrs. Charshini Bandreddi (Assistant Professor)</td></tr>
     <tr><td>Department:</td><td>Department of Computer Applications / Information Technology</td></tr>
-    <tr><td>Academic Session:</td><td>2025–2026 / 2026–2027</td></tr>
+    <tr><td>Academic Session:</td><td>2025–2026</td></tr>
     <tr><td>Submission Date:</td><td>21 November 2026</td></tr>
   </table>
 </div>
@@ -127,9 +126,9 @@
   <tr><td>PROJECT NAME</td><td>ShopVerse — Multi-Vendor Online Market Place System</td></tr>
   <tr><td>LEARNER</td><td><b>Anshika Jaiswal</b></td></tr>
   <tr><td>ROLL NO.</td><td>23003201450014</td></tr>
-  <tr><td>PROJECT GUIDE</td><td>Mrs. Charshini Bandreddi / Faculty Mentor</td></tr>
+  <tr><td>PROJECT GUIDE</td><td>Mrs. Charshini Bandreddi (Assistant Professor)</td></tr>
   <tr><td>TECH STACK</td><td>Angular 14 (Frontend SPA) · Java 17 + Spring Boot 3.2.5 (Backend REST API) · Spring Security 6 + JWT + BCrypt · Spring Data JPA · MySQL 8.0 (Database)</td></tr>
-  <tr><td>BUILD SYSTEM</td><td>Apache Maven 3.9 (mvn spring-boot:run) · Angular CLI (ng serve) · Node.js 18+</td></tr>
+  <tr><td>BUILD SYSTEM</td><td>Apache Maven 3.9 (mvn spring-boot:run) · Angular CLI 14 (ng serve) · Node.js 18+</td></tr>
   <tr><td>DATABASE ENGINE</td><td>MySQL 8.0 (shopverse_db with 9 normalized 3NF tables and HikariCP connection pooling)</td></tr>
   <tr><td>REPOSITORY</td><td><a href="https://github.com/AnshikaJaiswal201/Java-online-market-place">https://github.com/AnshikaJaiswal201/Java-online-market-place</a></td></tr>
   <tr><td>VERIFICATION STATUS</td><td>Fully Compiled, Tested & Deployed on Localhost (Backend: port 8080, Frontend: port 4200)</td></tr>
@@ -140,12 +139,12 @@
 <p>The <b>ShopVerse Online Market Place System</b> is an enterprise-grade multi-vendor e-commerce platform designed to connect Indian merchants (sellers) and buyers (customers) on a unified digital storefront. Built around native Indian product verticals—Electronics & Gadgets, Traditional Indian Wear & Banarasi Sarees, Spices & Gourmet Herbs, and Handicrafts & Home Decor—the platform operates as a modern 3-Tier Enterprise Application: an Angular 14 Single Page Application (SPA), a Java 17 and Spring Boot 3.2.5 RESTful API backend with Spring Security 6, and a local MySQL 8.0 database engine accessed via Spring Data JPA and Hibernate ORM.</p>
 <p>An authenticated customer can search 24 pre-seeded Indian catalog products, filter items by category, manage persistent shopping carts, and execute atomic transactional checkouts with stock decrement guarantees. Merchants log into their dedicated Seller Central workspace to inspect real-time revenue metrics formatted in Indian Rupees (₹), track order volumes, monitor stock levels, update SKU inventories, and receive automated low-stock warnings when inventory drops below threshold limits.</p>
 
-<h2>1.1 Project folder structure</h2>
+<h2>1.1 Project Folder Structure</h2>
 <div class="code-path">Path: ShopVerse-Project/</div>
 <pre>ShopVerse-Project/
 ├── README.md                              # Project setup, tech stack, and API documentation
 ├── database/
-│   ├── mysql_schema.sql                   # MySQL 8.0 DDL & 24 product seed script
+│   ├── mysql_schema.sql                   # MySQL 8.0 DDL &amp; 24 product seed script
 │   └── schema.sql                         # Database schema definitions
 ├── docs/
 │   ├── system_context_diagram_dfd0.png    # DFD Level 0 Context Diagram
@@ -160,30 +159,38 @@
 │       │   └── application-local.yml      # Local dev configuration (port 8080, MySQL shopverse_db)
 │       └── java/com/marketplace/
 │           ├── MarketplaceApplication.java# Application main entry point (@SpringBootApplication)
-│           ├── common/                    # ApiResponse generic envelope & global constants
+│           ├── common/                    # ApiResponse generic envelope &amp; global constants
 │           ├── config/                    # SecurityConfig, WebMvcConfig, DataInitializer
-│           ├── exception/                 # GlobalExceptionHandler & custom exception classes
+│           ├── exception/                 # GlobalExceptionHandler &amp; custom exception classes
 │           ├── security/                  # JwtTokenProvider, JwtAuthenticationFilter, UserDetailsService
 │           └── modules/
-│               ├── auth/                  # User & Role entities, AuthController, AuthServiceImpl
-│               ├── product/               # Product & Category entities, ProductController
+│               ├── auth/                  # User &amp; Role entities, AuthController, AuthServiceImpl
+│               ├── product/               # Product &amp; Category entities, ProductController
 │               ├── inventory/             # Inventory entity, low-stock alerts, SellerInventoryController
 │               ├── order/                 # CartItem, Order, OrderItem entities, OrderServiceImpl
 │               └── dashboard/             # SellerDashboardController, SellerDashboardServiceImpl
 └── frontend/                              # Angular 14 Single Page Application (SPA)
     ├── package.json                       # npm dependencies (Angular Core, RxJS, FontAwesome)
-    ├── angular.json                       # Angular workspace build & asset configuration
+    ├── angular.json                       # Angular workspace build &amp; asset configuration
     └── src/
         ├── index.html                     # HTML root template with Inter and Poppins fonts
-        ├── styles.css                     # Global design system & utility styling
+        ├── styles.css                     # Global design system &amp; utility styling
         └── app/
-            ├── app.module.ts              # Root NgModule registering HttpClientModule & Interceptors
-            ├── app-routing.module.ts      # Client routes & Auth/Role Route Guards
-            ├── core/                      # Services, JWT Interceptor, Auth & Role Guards
-            ├── shared/                    # Models & INR currency pipe
-            └── features/                  # Auth, Customer Catalog & Cart, Seller Central</pre>
+            ├── app.module.ts              # Root NgModule registering HttpClientModule &amp; Interceptors
+            ├── app-routing.module.ts      # Client routes &amp; Auth/Role Route Guards
+            ├── core/
+            │   ├── services/              # AuthService, ProductService, CartService, OrderService
+            │   ├── interceptors/          # JwtInterceptor (Bearer token injection), ErrorInterceptor
+            │   └── guards/                # AuthGuard (session check), RoleGuard (RBAC)
+            ├── shared/
+            │   ├── models/models.ts       # TypeScript interfaces (Product, User, Cart, Order)
+            │   └── pipes/                 # InrCurrencyPipe (₹ format)
+            └── features/
+                ├── auth/                  # LoginComponent, RegisterComponent
+                ├── customer/              # ProductListComponent, CartViewComponent, CheckoutComponent
+                └── seller/                # SellerDashboardComponent, SellerInventoryComponent</pre>
 
-<h2>1.2 Folder structure explained</h2>
+<h2>1.2 Folder Structure Explained</h2>
 <table>
   <tr><th>Folder / File</th><th>Purpose</th></tr>
   <tr><td><b>ShopVerse-Project/</b></td><td>Root repository folder containing frontend, backend, database scripts, and documentation.</td></tr>
@@ -203,11 +210,12 @@
   <tr><td><b>frontend/package.json</b></td><td>Node.js dependencies: Angular 14, RxJS, TypeScript 4.8, and styling frameworks.</td></tr>
   <tr><td><b>frontend/src/app/core/services/auth.service.ts</b></td><td>Angular service managing JWT authentication state via RxJS BehaviorSubject.</td></tr>
   <tr><td><b>frontend/src/app/features/customer/</b></td><td>Customer portal components: Product catalog browsing, shopping cart, and order placement.</td></tr>
+  <tr><td><b>frontend/src/app/features/seller/</b></td><td>Merchant portal components: Seller analytics metrics, product catalog, and stock replenishment.</td></tr>
 </table>
 
 <!-- SECTION 2 -->
 <h1>2. Project Workflow & Architecture</h1>
-<h2>2.1 Step-by-step operation</h2>
+<h2>2.1 Step-by-Step Operation</h2>
 <ol>
   <li><b>User Registration & Database Save:</b> A new user registers at /auth/register selecting either CUSTOMER or SELLER role. The Angular frontend dispatches a POST request to /api/auth/register. Spring Boot hashes the password using BCrypt with salt rounds = 10, associates the user with ROLE_CUSTOMER or ROLE_SELLER in the user_roles junction table, and commits the record to MySQL shopverse_db.users.</li>
   <li><b>User Authentication & JWT Issuance:</b> The user signs in on /auth/login. Spring Security authenticates the credentials against MySQL database. Upon validation, the backend generates an HMAC-SHA256 JSON Web Token (JWT) with 24-hour expiration containing the user's ID, email, and authorities. Angular stores this token in browser LocalStorage.</li>
@@ -293,7 +301,7 @@
 </div>
 
 <!-- SECTION 5 -->
-<h1>5. Database Design</h1>
+<h1>5. Database Design & Schema</h1>
 <p>The application relies on MySQL 8.0 under the database named shopverse_db. The database architecture is designed in Third Normal Form (3NF) across 9 relational tables to ensure data integrity, eliminate redundancy, and support concurrent transactional order processing.</p>
 
 <h2>5.1 Table description</h2>
@@ -310,7 +318,7 @@
   <tr><td><b>order_items</b></td><td>order_item_id, order_id, product_id, quantity, unit_price</td><td>BIGINT, INT, DECIMAL</td><td>Individual line items capturing historical purchase price</td></tr>
 </table>
 
-<h2>5.2 Database code (schema.sql)</h2>
+<h2>5.2 Database Code (schema.sql)</h2>
 <div class="code-path">Path: database/mysql_schema.sql</div>
 <pre>-- ============================================================================
 -- SHOPVERSE E-COMMERCE - MYSQL 8.0 WORKBENCH SCHEMA &amp; SEED DATA SCRIPT
@@ -439,25 +447,80 @@ INSERT IGNORE INTO roles (role_id, role_name, description) VALUES (1, &#x27;ROLE
 INSERT IGNORE INTO roles (role_id, role_name, description) VALUES (2, &#x27;ROLE_SELLER&#x27;, &#x27;Merchant / Seller role for catalog and stock management&#x27;);
 
 -- Users (Default password: Password@123)
-INSERT IGNORE INTO users (user_id, email, password_hash, full_name, phone_number, address_line1, city, state, pin_code, is_a
+INSERT IGNORE INTO users (user_id, email, password_hash, full_name, phone_number, address_line1, city, state, pin_code, is_active)
+VALUES (1, &#x27;seller.sharma@marketplace.in&#x27;, &#x27;$2a$10$7vN5AUpuT8Zt9v/Fm7c1IeK2hWb6u3N4q1P5R7T9X0V2Y3Z4A5B6C&#x27;, &#x27;Rajesh Sharma&#x27;, &#x27;+919876543210&#x27;, &#x27;Shop 42, SP Road Electronics Complex&#x27;, &#x27;Bengaluru&#x27;, &#x27;Karnataka&#x27;, &#x27;560002&#x27;, 1);
 
--- [Additional seed records omitted for brevity]</pre>
+INSERT IGNORE INTO users (user_id, email, password_hash, full_name, phone_number, address_line1, city, state, pin_code, is_active)
+VALUES (2, &#x27;seller.meera@marketplace.in&#x27;, &#x27;$2a$10$7vN5AUpuT8Zt9v/Fm7c1IeK2hWb6u3N4q1P5R7T9X0V2Y3Z4A5B6C&#x27;, &#x27;Meera Singhania&#x27;, &#x27;+919811223344&#x27;, &#x27;Plot 18, Johari Bazaar Weavers Lane&#x27;, &#x27;Jaipur&#x27;, &#x27;Rajasthan&#x27;, &#x27;302003&#x27;, 1);
 
-<h2>5.3 SQL operations performed by the application</h2>
+INSERT IGNORE INTO users (user_id, email, password_hash, full_name, phone_number, address_line1, city, state, pin_code, is_active)
+VALUES (3, &#x27;aarav.patel@gmail.com&#x27;, &#x27;$2a$10$7vN5AUpuT8Zt9v/Fm7c1IeK2hWb6u3N4q1P5R7T9X0V2Y3Z4A5B6C&#x27;, &#x27;Aarav Patel&#x27;, &#x27;+919988776655&#x27;, &#x27;Flat 402, Nilgiri Heights, Vastrapur&#x27;, &#x27;Ahmedabad&#x27;, &#x27;Gujarat&#x27;, &#x27;380015&#x27;, 1);
+
+INSERT IGNORE INTO users (user_id, email, password_hash, full_name, phone_number, address_line1, city, state, pin_code, is_active)
+VALUES (4, &#x27;priya.nair@yahoo.co.in&#x27;, &#x27;$2a$10$7vN5AUpuT8Zt9v/Fm7c1IeK2hWb6u3N4q1P5R7T9X0V2Y3Z4A5B6C&#x27;, &#x27;Priya Nair&#x27;, &#x27;+919447112233&#x27;, &#x27;12/450, Rose Gardens, Panampilly Nagar&#x27;, &#x27;Kochi&#x27;, &#x27;Kerala&#x27;, &#x27;682036&#x27;, 1);
+
+-- User Roles
+INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (1, 2);
+INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (2, 2);
+INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (3, 1);
+INSERT IGNORE INTO user_roles (user_id, role_id) VALUES (4, 1);
+
+-- Categories
+INSERT IGNORE INTO categories (category_id, category_name, description) VALUES (1, &#x27;Electronics &amp; Gadgets&#x27;, &#x27;Audio accessories, smart wearables, and mobile peripherals&#x27;);
+INSERT IGNORE INTO categories (category_id, category_name, description) VALUES (2, &#x27;Traditional Indian Wear&#x27;, &#x27;Authentic handloom sarees, kurtas, and festive ethnic clothing&#x27;);
+INSERT IGNORE INTO categories (category_id, category_name, description) VALUES (3, &#x27;Spices &amp; Gourmet&#x27;, &#x27;Farm-fresh organic spices and wellness essentials from South India&#x27;);
+INSERT IGNORE INTO categories (category_id, category_name, description) VALUES (4, &#x27;Handicrafts &amp; Home Decor&#x27;, &#x27;Handcrafted pottery, brass lamps, and artisanal artifacts&#x27;);
+
+-- Products (24 Items)
+INSERT IGNORE INTO products (product_id, seller_id, category_id, name, description, price, sku, image_url) VALUES
+(1, 1, 1, &#x27;boAt Rockerz 550 Wireless Bluetooth Headphones&#x27;, &#x27;Over-ear wireless headphones with 50mm dynamic drivers, up to 20 hours playback.&#x27;, 1999.00, &#x27;BOAT-ROC-550-BLK&#x27;, &#x27;https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&#x27;),
+(2, 1, 1, &#x27;Noise ColorFit Pulse Grand Smartwatch&#x27;, &#x27;1.69 inch HD display smartwatch with 60 sports modes, SpO2 &amp; heart rate monitor.&#x27;, 1499.00, &#x27;NOIS-CFP-GRD-BLU&#x27;, &#x27;https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&#x27;),
+(3, 1, 1, &#x27;Portronics Konnect L 1.2M Fast Charging Cable&#x27;, &#x27;Tangle-free braided Type-C to Lightning 20W PD cable with reinforced connectors.&#x27;, 299.00, &#x27;PORT-CB-LGT-20W&#x27;, &#x27;https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&#x27;),
+(4, 1, 1, &#x27;OnePlus Bullets Z2 Wireless Bluetooth Earphones&#x27;, &#x27;Magnetic neckband with 12.4mm deep bass drivers, 10-min charge for 20 hrs playback.&#x27;, 1699.00, &#x27;OP-BUL-Z2-BLK&#x27;, &#x27;https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&#x27;),
+(5, 1, 1, &#x27;Mi 10000mAh Power Bank 3i (18W Fast Charging)&#x27;, &#x27;Dual output USB-A ports, dual input Type-C and Micro-USB, 12 layers protection.&#x27;, 1299.00, &#x27;MI-PB-10K-BLK&#x27;, &#x27;https://images.unsplash.com/photo-1609592424364-e4612d1b7a24?w=600&#x27;),
+(6, 1, 1, &#x27;Zebronics Zeb-Warrior 2.0 RGB Desktop Speakers&#x27;, &#x27;Compact USB powered desktop speakers with vibrant RGB breathing lights.&#x27;, 849.00, &#x27;ZEB-WAR-SPK-RGB&#x27;, &#x27;https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&#x27;),
+(7, 2, 2, &#x27;Pure Kanjivaram Silk Saree (Crimson Red &amp; Gold Zari)&#x27;, &#x27;Handwoven pure mulberry silk saree featuring traditional temple borders and gold zari.&#x27;, 6499.00, &#x27;KANJ-SILK-RED-01&#x27;, &#x27;https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&#x27;),
+(8, 2, 2, &#x27;Lucknowi Chikankari Men Cotton Kurta (Pastel Mint)&#x27;, &#x27;Breathable premium cambric cotton straight kurta with hand-embroidered floral motifs.&#x27;, 2199.00, &#x27;LUCK-KRT-MNT-42&#x27;, &#x27;https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&#x27;),
+(9, 2, 2, &#x27;Banarasi Brocade Semi-Stitched Lehenga Choli&#x27;, &#x27;Exquisite woven zari work semi-stitched lehenga with floral border and organza dupatta.&#x27;, 5899.00, &#x27;BANA-LEH-BLU-02&#x27;, &#x27;https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&#x27;),
+(10, 2, 2, &#x27;Jaipuri Bandhani Pure Mulmul Cotton Anarkali Kurti&#x27;, &#x27;100% pure mulmul cotton flared Anarkali kurta featuring authentic tie-and-dye craft.&#x27;, 1850.00, &#x27;JAIP-BAND-KUR-38&#x27;, &#x27;https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&#x27;),
+(11, 2, 2, &#x27;Royal Jodhpuri Bandhgala Silk Blend Blazer (Jet Black)&#x27;, &#x27;Tailored slim-fit mandarin collar royal Jodhpuri jacket with engraved metallic buttons.&#x27;, 4499.00, &#x27;JODH-BND-BLK-40&#x27;, &#x27;https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&#x27;),
+(12, 2, 2, &#x27;Chanderi Handloom Festive Saree with Golden Zari&#x27;, &#x27;Lightweight sheer Chanderi cotton-silk drape crafted by Madhya Pradesh weavers.&#x27;, 3299.00, &#x27;CHAN-RES-GLD-05&#x27;, &#x27;https://images.unsplash.com/photo-1610030469668-932ec596e73c?w=600&#x27;),
+(13, 1, 3, &#x27;Wayanad Organic Whole Black Pepper (Malabar Gold)&#x27;, &#x27;Sun-dried bold black peppercorns grown in Wayanad, Kerala. 500g vacuum pouch.&#x27;, 480.00, &#x27;WAYA-PEP-500G-01&#x27;, &#x27;https://images.unsplash.com/photo-1599940824399-b87987ceb72a?w=600&#x27;),
+(14, 1, 3, &#x27;Kashmiri Mongra Saffron (Pure Kesar, Grade 1 A++)&#x27;, &#x27;Pampore origin 100% pure all-red stigma tips. 1g airtight blister.&#x27;, 950.00, &#x27;KASH-SAF-1G-01&#x27;, &#x27;https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=600&#x27;),
+(15, 1, 3, &#x27;Guntur Teja Dry Red Chillies (Stemless, Extra Spicy)&#x27;, &#x27;High pungency, bright fiery red color from Guntur, Andhra Pradesh. 500g pack.&#x27;, 290.00, &#x27;GUNT-CHL-500G-02&#x27;, &#x27;https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600&#x27;),
+(16, 1, 3, &#x27;Coorg Green Cardamom (8mm Jumbo Alleppey Extra Bold)&#x27;, &#x27;Extra bold aromatic cardamom pods from Coorg, Karnataka. 250g pouch.&#x27;, 720.00, &#x27;COOR-ELA-250G-03&#x27;, &#x27;https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&#x27;),
+(17, 1, 3, &#x27;Salem Turmeric Finger (High Curcumin 5% Unpolished)&#x27;, &#x27;Naturally golden dried whole turmeric fingers from Salem, Tamil Nadu. 500g pack.&#x27;, 240.00, &#x27;SALM-HLD-500G-04&#x27;, &#x27;https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&#x27;),
+(18, 1, 3, &#x27;Darjeeling First Flush Whole Leaf Black Tea&#x27;, &#x27;Single estate spring harvest tea plucked from slopes of Darjeeling. 200g tin caddy.&#x27;, 850.00, &#x27;DARJ-TEA-200G-05&#x27;, &#x27;https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&#x27;),
+(19, 2, 4, &#x27;Jaipur Blue Pottery Handcrafted Ceramic Flower Vase&#x27;, &#x27;Traditional quartz and glass fired blue pottery from Jaipur artisans. Height 10 inches.&#x27;, 1150.00, &#x27;JAIP-POT-VAS-10&#x27;, &#x27;https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&#x27;),
+(20, 2, 4, &#x27;Moradabad Brass Peacock Diya Oil Lamp (Set of 2)&#x27;, &#x27;Handcrafted solid brass diyas with peacock crests. Antique finish.&#x27;, 1450.00, &#x27;MORA-BRS-DYA-02&#x27;, &#x27;https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?w=600&#x27;),
+(21, 2, 4, &#x27;Saharanpur Hand-Carved Sheesham Wood Jewelry Box&#x27;, &#x27;Solid rosewood keepsake box with floral jaali filigree lid. 8x5x3 inches.&#x27;, 899.00, &#x27;SAHR-WD-JWL-BOX&#x27;, &#x27;https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&#x27;),
+(22, 2, 4, &#x27;Bastar Iron Craft Tribal Musician Figurine (Dokra Art)&#x27;, &#x27;Lost-wax cast bell metal sculpture created by tribal artisans of Chhattisgarh.&#x27;, 1299.00, &#x27;BAST-IRN-TRB-FIG&#x27;, &#x27;https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=600&#x27;),
+(23, 2, 4, &#x27;Kashmir Hand-Embroidered Crewel Wool Cushion Covers (Pair)&#x27;, &#x27;Wool chain stitch Aari needlework on unbleached heavy cotton duck fabric. 16x16 inches.&#x27;, 1199.00, &#x27;KASH-CRW-CSH-16&#x27;, &#x27;https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&#x27;),
+(24, 2, 4, &#x27;Terracotta Hand-Painted Warli Art Table Lamp&#x27;, &#x27;Earthy clay pot lamp handcrafted with tribal Warli motifs. Height 12 inches.&#x27;, 980.00, &#x27;WARL-TER-LMP-01&#x27;, &#x27;https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&#x27;);
+
+-- Inventory
+INSERT IGNORE INTO inventory (product_id, stock_quantity, low_stock_threshold) VALUES
+(1, 40, 5), (2, 25, 5), (3, 3, 5), (4, 35, 5), (5, 20, 4), (6, 15, 3),
+(7, 12, 3), (8, 18, 4), (9, 10, 2), (10, 22, 4), (11, 14, 3), (12, 16, 3),
+(13, 50, 8), (14, 30, 5), (15, 40, 6), (16, 28, 5), (17, 45, 7), (18, 25, 4),
+(19, 2, 4), (20, 18, 3), (21, 20, 4), (22, 8, 2), (23, 15, 3), (24, 12, 3);
+</pre>
+
+<h2>5.3 SQL Operations Performed by Application (operations.sql)</h2>
 <div class="code-path">Path: database/operations.sql</div>
 <pre>-- 1. User Registration (Executed by AuthServiceImpl upon POST /api/auth/register):
 INSERT INTO users (email, password_hash, full_name, phone_number, is_active)
-VALUES ('pooja@gmail.com', '$2a$10$v52GqXQ2q8z...', 'Pooja Verma', '+91 9876543210', 1);
+VALUES (&#x27;pooja@gmail.com&#x27;, &#x27;$2a$10$v52GqXQ2q8z...&#x27;, &#x27;Pooja Verma&#x27;, &#x27;+91 9876543210&#x27;, 1);
 
 INSERT INTO user_roles (user_id, role_id)
-VALUES (LAST_INSERT_ID(), (SELECT role_id FROM roles WHERE role_name = 'ROLE_CUSTOMER'));
+VALUES (LAST_INSERT_ID(), (SELECT role_id FROM roles WHERE role_name = &#x27;ROLE_CUSTOMER&#x27;));
 
 -- 2. User Authentication (Executed by UserDetailsServiceImpl upon POST /api/auth/login):
 SELECT u.user_id, u.email, u.password_hash, u.full_name, r.role_name
 FROM users u
 JOIN user_roles ur ON u.user_id = ur.user_id
 JOIN roles r ON ur.role_id = r.role_id
-WHERE u.email = 'pooja@gmail.com' AND u.is_active = 1;
+WHERE u.email = &#x27;pooja@gmail.com&#x27; AND u.is_active = 1;
 
 -- 3. Product Catalog Browsing with Category Filter:
 SELECT p.product_id, p.sku, p.name, p.price, p.image_url, i.stock_quantity, u.full_name AS seller_name
@@ -469,11 +532,11 @@ WHERE p.category_id = 1 AND p.is_active = 1;
 -- 4. Atomic Inventory Stock Deduction during Order Checkout:
 UPDATE inventory
 SET stock_quantity = stock_quantity - 2
-WHERE product_id = 1 AND stock_quantity >= 2;
+WHERE product_id = 1 AND stock_quantity &gt;= 2;
 
 -- 5. Master Order and Order Line Item Insertion:
 INSERT INTO orders (order_number, customer_id, total_amount, order_status, payment_status)
-VALUES ('ORD-20261121-1042', 3, 3998.00, 'PLACED', 'PAID');
+VALUES (&#x27;ORD-20261121-1042&#x27;, 3, 3998.00, &#x27;PLACED&#x27;, &#x27;PAID&#x27;);
 
 INSERT INTO order_items (order_id, product_id, quantity, unit_price)
 VALUES (LAST_INSERT_ID(), 1, 2, 1999.00);
@@ -488,7 +551,7 @@ LEFT JOIN order_items oi ON p.product_id = oi.product_id
 LEFT JOIN orders o ON oi.order_id = o.order_id
 WHERE p.seller_id = 2;</pre>
 
-<h2>5.4 Sample data seen in the output</h2>
+<h2>5.4 Sample Data Seen in Output</h2>
 <table>
   <tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Price (₹)</th><th>Stock Status</th></tr>
   <tr><td>BOAT-ROC-550-BLK</td><td>boAt Rockerz 550 Wireless Bluetooth Headphones</td><td>Electronics & Gadgets</td><td>₹1,999.00</td><td>45 in Stock</td></tr>
@@ -913,6 +976,129 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/security/CustomUserDetails.java</div>
+<pre>package com.marketplace.security;
+
+import com.marketplace.modules.auth.entity.User;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class CustomUserDetails implements UserDetails {
+
+    private final Long userId;
+    private final String email;
+    private final String password;
+    private final String fullName;
+    private final boolean enabled;
+    private final Collection&lt;? extends GrantedAuthority&gt; authorities;
+
+    public CustomUserDetails(Long userId, String email, String password, String fullName,
+                             boolean enabled, Collection&lt;? extends GrantedAuthority&gt; authorities) {
+        this.userId = userId;
+        this.email = email;
+        this.password = password;
+        this.fullName = fullName;
+        this.enabled = enabled;
+        this.authorities = authorities;
+    }
+
+    public static CustomUserDetails build(User user) {
+        List&lt;GrantedAuthority&gt; authorities = user.getRoles().stream()
+                .map(role -&gt; new SimpleGrantedAuthority(role.getRoleName()))
+                .collect(Collectors.toList());
+
+        return new CustomUserDetails(
+                user.getUserId(),
+                user.getEmail(),
+                user.getPassword(),
+                user.getFullName(),
+                user.isEnabled(),
+                authorities
+        );
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    @Override
+    public Collection&lt;? extends GrantedAuthority&gt; getAuthorities() {
+        return authorities;
+    }
+
+    @Override
+    public String getPassword() {
+        return password;
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return enabled;
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/security/UserDetailsServiceImpl.java</div>
+<pre>package com.marketplace.security;
+
+import com.marketplace.modules.auth.entity.User;
+import com.marketplace.modules.auth.repository.UserRepository;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class UserDetailsServiceImpl implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    public UserDetailsServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        String normalizedEmail = email != null ? email.trim().toLowerCase() : &quot;&quot;;
+        User user = userRepository.findByEmail(normalizedEmail)
+                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;User not found with email: &quot; + email));
+
+        return CustomUserDetails.build(user);
+    }
+}
+</pre>
+
 <h2>6.4 Model (entity) classes</h2>
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/auth/entity/User.java</div>
 <pre>package com.marketplace.modules.auth.entity;
@@ -1100,6 +1286,60 @@ public class User {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/auth/entity/Role.java</div>
+<pre>package com.marketplace.modules.auth.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;ROLES&quot;)
+public class Role {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;ROLE_ID&quot;)
+    private Long roleId;
+
+    @Column(name = &quot;ROLE_NAME&quot;, unique = true, nullable = false, length = 30)
+    private String roleName;
+
+    @Column(name = &quot;DESCRIPTION&quot;, length = 150)
+    private String description;
+
+    public Role() {
+    }
+
+    public Role(String roleName, String description) {
+        this.roleName = roleName;
+        this.description = description;
+    }
+
+    public Long getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(Long roleId) {
+        this.roleId = roleId;
+    }
+
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+}
+</pre>
+
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/entity/Product.java</div>
 <pre>package com.marketplace.modules.product.entity;
 
@@ -1258,6 +1498,85 @@ public class Product {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/entity/Category.java</div>
+<pre>package com.marketplace.modules.product.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = &quot;CATEGORIES&quot;)
+public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;CATEGORY_ID&quot;)
+    private Long categoryId;
+
+    @Column(name = &quot;CATEGORY_NAME&quot;, unique = true, nullable = false, length = 80)
+    private String categoryName;
+
+    @Column(name = &quot;DESCRIPTION&quot;, length = 255)
+    private String description;
+
+    @Column(name = &quot;IS_ACTIVE&quot;, nullable = false)
+    private Integer isActive = 1;
+
+    @Column(name = &quot;CREATED_AT&quot;, nullable = false, updatable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public Category() {
+    }
+
+    public Category(String categoryName, String description) {
+        this.categoryName = categoryName;
+        this.description = description;
+        this.isActive = 1;
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public Long getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Integer isActive) {
+        this.isActive = isActive;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }
 </pre>
@@ -1526,6 +1845,128 @@ public class Order {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/entity/OrderItem.java</div>
+<pre>package com.marketplace.modules.order.entity;
+
+import com.marketplace.modules.auth.entity.User;
+import com.marketplace.modules.product.entity.Product;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = &quot;ORDER_ITEMS&quot;)
+public class OrderItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = &quot;ORDER_ITEM_ID&quot;)
+    private Long orderItemId;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;ORDER_ID&quot;, nullable = false)
+    private Order order;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = &quot;PRODUCT_ID&quot;, nullable = false)
+    private Product product;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;SELLER_ID&quot;, nullable = false)
+    private User seller;
+
+    @Column(name = &quot;QUANTITY&quot;, nullable = false)
+    private Integer quantity;
+
+    @Column(name = &quot;UNIT_PRICE&quot;, nullable = false, precision = 12, scale = 2)
+    private BigDecimal unitPrice;
+
+    @Column(name = &quot;SUBTOTAL&quot;, nullable = false, precision = 12, scale = 2)
+    private BigDecimal subtotal;
+
+    @Column(name = &quot;CREATED_AT&quot;, nullable = false, updatable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public OrderItem() {
+    }
+
+    public OrderItem(Order order, Product product, User seller, Integer quantity, BigDecimal unitPrice, BigDecimal subtotal) {
+        this.order = order;
+        this.product = product;
+        this.seller = seller;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.subtotal = subtotal;
+        this.createdAt = LocalDateTime.now();
+    }
+
+    // Getters and Setters
+    public Long getOrderItemId() {
+        return orderItemId;
+    }
+
+    public void setOrderItemId(Long orderItemId) {
+        this.orderItemId = orderItemId;
+    }
+
+    public Order getOrder() {
+        return order;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public User getSeller() {
+        return seller;
+    }
+
+    public void setSeller(User seller) {
+        this.seller = seller;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+</pre>
+
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/entity/CartItem.java</div>
 <pre>package com.marketplace.modules.order.entity;
 
@@ -1647,6 +2088,21 @@ public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/auth/repository/RoleRepository.java</div>
+<pre>package com.marketplace.modules.auth.repository;
+
+import com.marketplace.modules.auth.entity.Role;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface RoleRepository extends JpaRepository&lt;Role, Long&gt; {
+    Optional&lt;Role&gt; findByRoleName(String roleName);
+}
+</pre>
+
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/repository/ProductRepository.java</div>
 <pre>package com.marketplace.modules.product.repository;
 
@@ -1685,6 +2141,44 @@ public interface ProductRepository extends JpaRepository&lt;Product, Long&gt; {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/inventory/repository/InventoryRepository.java</div>
+<pre>package com.marketplace.modules.inventory.repository;
+
+import com.marketplace.modules.inventory.entity.Inventory;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface InventoryRepository extends JpaRepository&lt;Inventory, Long&gt; {
+
+    Optional&lt;Inventory&gt; findByProduct_ProductId(Long productId);
+
+    Optional&lt;Inventory&gt; findByProduct_Sku(String sku);
+
+    @Query(&quot;SELECT COUNT(i) FROM Inventory i &quot; +
+           &quot;WHERE i.product.seller.userId = :sellerId &quot; +
+           &quot;AND i.product.isActive = 1 &quot; +
+           &quot;AND i.stockQuantity &lt;= i.lowStockThreshold&quot;)
+    long countLowStockBySellerId(@Param(&quot;sellerId&quot;) Long sellerId);
+
+    @Query(&quot;SELECT i FROM Inventory i &quot; +
+           &quot;WHERE i.product.seller.userId = :sellerId &quot; +
+           &quot;AND i.product.isActive = 1 &quot; +
+           &quot;AND i.stockQuantity &lt;= i.lowStockThreshold&quot;)
+    List&lt;Inventory&gt; findLowStockBySellerId(@Param(&quot;sellerId&quot;) Long sellerId);
+
+    @Query(&quot;SELECT i FROM Inventory i &quot; +
+           &quot;WHERE i.product.seller.userId = :sellerId &quot; +
+           &quot;ORDER BY i.product.createdAt DESC&quot;)
+    List&lt;Inventory&gt; findAllBySellerId(@Param(&quot;sellerId&quot;) Long sellerId);
+}
+</pre>
+
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/repository/OrderRepository.java</div>
 <pre>package com.marketplace.modules.order.repository;
 
@@ -1716,7 +2210,28 @@ public interface OrderRepository extends JpaRepository&lt;Order, Long&gt; {
 }
 </pre>
 
-<h2>6.6 REST controllers & business services</h2>
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/repository/CartItemRepository.java</div>
+<pre>package com.marketplace.modules.order.repository;
+
+import com.marketplace.modules.order.entity.CartItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface CartItemRepository extends JpaRepository&lt;CartItem, Long&gt; {
+
+    List&lt;CartItem&gt; findByUser_UserIdOrderByCreatedAtDesc(Long userId);
+
+    Optional&lt;CartItem&gt; findByUser_UserIdAndProduct_ProductId(Long userId, Long productId);
+
+    void deleteByUser_UserId(Long userId);
+}
+</pre>
+
+<h2>6.6 REST controllers</h2>
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/auth/controller/AuthController.java</div>
 <pre>package com.marketplace.modules.auth.controller;
 
@@ -1765,6 +2280,257 @@ public class AuthController {
 }
 </pre>
 
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/controller/ProductController.java</div>
+<pre>package com.marketplace.modules.product.controller;
+
+import com.marketplace.common.ApiResponse;
+import com.marketplace.modules.product.dto.CategoryDto;
+import com.marketplace.modules.product.dto.ProductResponse;
+import com.marketplace.modules.product.service.ProductService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping(&quot;/products&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;ProductResponse&gt;&gt;&gt; getActiveProducts(
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) String keyword) {
+        List&lt;ProductResponse&gt; products = productService.getActiveProducts(categoryId, keyword);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Products retrieved successfully&quot;, products));
+    }
+
+    @GetMapping(&quot;/products/{id}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;ProductResponse&gt;&gt; getProductById(@PathVariable Long id) {
+        ProductResponse product = productService.getProductById(id);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Product details retrieved&quot;, product));
+    }
+
+    @GetMapping(&quot;/categories&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;CategoryDto&gt;&gt;&gt; getCategories() {
+        List&lt;CategoryDto&gt; categories = productService.getAllCategories();
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Categories retrieved successfully&quot;, categories));
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/controller/CartController.java</div>
+<pre>package com.marketplace.modules.order.controller;
+
+import com.marketplace.common.ApiResponse;
+import com.marketplace.modules.order.dto.CartItemRequest;
+import com.marketplace.modules.order.dto.CartSummaryResponse;
+import com.marketplace.modules.order.service.CartService;
+import com.marketplace.security.CustomUserDetails;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/cart&quot;)
+@PreAuthorize(&quot;hasAuthority(&#x27;ROLE_CUSTOMER&#x27;)&quot;)
+public class CartController {
+
+    private final CartService cartService;
+
+    public CartController(CartService cartService) {
+        this.cartService = cartService;
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; getCart(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        CartSummaryResponse summary = cartService.getCart(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Shopping cart retrieved&quot;, summary));
+    }
+
+    @PostMapping(&quot;/items&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; addToCart(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @Valid @RequestBody CartItemRequest request) {
+        CartSummaryResponse summary = cartService.addToCart(userDetails.getUserId(), request);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Item added to cart&quot;, summary));
+    }
+
+    @PutMapping(&quot;/items/{cartItemId}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; updateQuantity(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @PathVariable Long cartItemId,
+            @RequestParam int quantity) {
+        CartSummaryResponse summary = cartService.updateQuantity(userDetails.getUserId(), cartItemId, quantity);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Cart item quantity updated&quot;, summary));
+    }
+
+    @DeleteMapping(&quot;/items/{cartItemId}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; removeFromCart(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @PathVariable Long cartItemId) {
+        CartSummaryResponse summary = cartService.removeFromCart(userDetails.getUserId(), cartItemId);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Item removed from cart&quot;, summary));
+    }
+
+    @DeleteMapping
+    public ResponseEntity&lt;ApiResponse&lt;Void&gt;&gt; clearCart(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        cartService.clearCart(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Cart cleared successfully&quot;, null));
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/controller/OrderController.java</div>
+<pre>package com.marketplace.modules.order.controller;
+
+import com.marketplace.common.ApiResponse;
+import com.marketplace.modules.order.dto.CheckoutRequest;
+import com.marketplace.modules.order.dto.OrderResponse;
+import com.marketplace.modules.order.service.OrderService;
+import com.marketplace.security.CustomUserDetails;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/orders&quot;)
+@PreAuthorize(&quot;isAuthenticated()&quot;)
+public class OrderController {
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    @PostMapping(&quot;/checkout&quot;)
+    @PreAuthorize(&quot;hasAuthority(&#x27;ROLE_CUSTOMER&#x27;)&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;OrderResponse&gt;&gt; checkout(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @Valid @RequestBody CheckoutRequest request) {
+        OrderResponse orderResponse = orderService.checkout(userDetails.getUserId(), request);
+        return new ResponseEntity&lt;&gt;(ApiResponse.ok(&quot;Order placed successfully&quot;, orderResponse), HttpStatus.CREATED);
+    }
+
+    @GetMapping(&quot;/my-orders&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;OrderResponse&gt;&gt;&gt; getMyOrders(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List&lt;OrderResponse&gt; orders = orderService.getCustomerOrders(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Orders retrieved successfully&quot;, orders));
+    }
+
+    @GetMapping(&quot;/{orderId}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;OrderResponse&gt;&gt; getOrderById(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @PathVariable Long orderId) {
+        OrderResponse order = orderService.getOrderById(orderId);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Order retrieved successfully&quot;, order));
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/dashboard/controller/SellerDashboardController.java</div>
+<pre>package com.marketplace.modules.dashboard.controller;
+
+import com.marketplace.common.ApiResponse;
+import com.marketplace.modules.dashboard.dto.SellerDashboardMetrics;
+import com.marketplace.modules.dashboard.service.SellerDashboardService;
+import com.marketplace.security.CustomUserDetails;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/seller/dashboard&quot;)
+@PreAuthorize(&quot;hasAuthority(&#x27;ROLE_SELLER&#x27;)&quot;)
+public class SellerDashboardController {
+
+    private final SellerDashboardService dashboardService;
+
+    public SellerDashboardController(SellerDashboardService dashboardService) {
+        this.dashboardService = dashboardService;
+    }
+
+    @GetMapping(&quot;/metrics&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;SellerDashboardMetrics&gt;&gt; getDashboardMetrics(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        SellerDashboardMetrics metrics = dashboardService.getSellerMetrics(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Seller metrics retrieved successfully&quot;, metrics));
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/inventory/controller/SellerInventoryController.java</div>
+<pre>package com.marketplace.modules.inventory.controller;
+
+import com.marketplace.common.ApiResponse;
+import com.marketplace.modules.inventory.dto.InventoryResponse;
+import com.marketplace.modules.inventory.dto.StockUpdateRequest;
+import com.marketplace.modules.inventory.service.InventoryService;
+import com.marketplace.security.CustomUserDetails;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/seller/inventory&quot;)
+@PreAuthorize(&quot;hasAuthority(&#x27;ROLE_SELLER&#x27;)&quot;)
+public class SellerInventoryController {
+
+    private final InventoryService inventoryService;
+
+    public SellerInventoryController(InventoryService inventoryService) {
+        this.inventoryService = inventoryService;
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;InventoryResponse&gt;&gt;&gt; getInventory(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List&lt;InventoryResponse&gt; inventory = inventoryService.getSellerInventory(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Seller inventory retrieved&quot;, inventory));
+    }
+
+    @GetMapping(&quot;/low-stock&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;List&lt;InventoryResponse&gt;&gt;&gt; getLowStock(
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List&lt;InventoryResponse&gt; lowStock = inventoryService.getSellerLowStockItems(userDetails.getUserId());
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Low stock items retrieved&quot;, lowStock));
+    }
+
+    @PutMapping(&quot;/{inventoryId}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;InventoryResponse&gt;&gt; updateStock(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @PathVariable Long inventoryId,
+            @Valid @RequestBody StockUpdateRequest request) {
+        InventoryResponse response = inventoryService.updateStock(userDetails.getUserId(), inventoryId, request);
+        return ResponseEntity.ok(ApiResponse.ok(&quot;Stock updated successfully&quot;, response));
+    }
+}
+</pre>
+
+<h2>6.7 Business services</h2>
 <div class="code-path">Path: backend/src/main/java/com/marketplace/modules/auth/service/AuthServiceImpl.java</div>
 <pre>package com.marketplace.modules.auth.service;
 
@@ -1904,116 +2670,6 @@ public class AuthServiceImpl implements AuthService {
         response.setRoles(user.getRoles().stream().map(Role::getRoleName).collect(Collectors.toList()));
 
         return response;
-    }
-}
-</pre>
-
-<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/controller/ProductController.java</div>
-<pre>package com.marketplace.modules.product.controller;
-
-import com.marketplace.common.ApiResponse;
-import com.marketplace.modules.product.dto.CategoryDto;
-import com.marketplace.modules.product.dto.ProductResponse;
-import com.marketplace.modules.product.service.ProductService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
-@RestController
-@RequestMapping(&quot;/api&quot;)
-public class ProductController {
-
-    private final ProductService productService;
-
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
-
-    @GetMapping(&quot;/products&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;List&lt;ProductResponse&gt;&gt;&gt; getActiveProducts(
-            @RequestParam(required = false) Long categoryId,
-            @RequestParam(required = false) String keyword) {
-        List&lt;ProductResponse&gt; products = productService.getActiveProducts(categoryId, keyword);
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Products retrieved successfully&quot;, products));
-    }
-
-    @GetMapping(&quot;/products/{id}&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;ProductResponse&gt;&gt; getProductById(@PathVariable Long id) {
-        ProductResponse product = productService.getProductById(id);
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Product details retrieved&quot;, product));
-    }
-
-    @GetMapping(&quot;/categories&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;List&lt;CategoryDto&gt;&gt;&gt; getCategories() {
-        List&lt;CategoryDto&gt; categories = productService.getAllCategories();
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Categories retrieved successfully&quot;, categories));
-    }
-}
-</pre>
-
-<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/order/controller/CartController.java</div>
-<pre>package com.marketplace.modules.order.controller;
-
-import com.marketplace.common.ApiResponse;
-import com.marketplace.modules.order.dto.CartItemRequest;
-import com.marketplace.modules.order.dto.CartSummaryResponse;
-import com.marketplace.modules.order.service.CartService;
-import com.marketplace.security.CustomUserDetails;
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
-
-@RestController
-@RequestMapping(&quot;/api/cart&quot;)
-@PreAuthorize(&quot;hasAuthority(&#x27;ROLE_CUSTOMER&#x27;)&quot;)
-public class CartController {
-
-    private final CartService cartService;
-
-    public CartController(CartService cartService) {
-        this.cartService = cartService;
-    }
-
-    @GetMapping
-    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; getCart(
-            @AuthenticationPrincipal CustomUserDetails userDetails) {
-        CartSummaryResponse summary = cartService.getCart(userDetails.getUserId());
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Shopping cart retrieved&quot;, summary));
-    }
-
-    @PostMapping(&quot;/items&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; addToCart(
-            @AuthenticationPrincipal CustomUserDetails userDetails,
-            @Valid @RequestBody CartItemRequest request) {
-        CartSummaryResponse summary = cartService.addToCart(userDetails.getUserId(), request);
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Item added to cart&quot;, summary));
-    }
-
-    @PutMapping(&quot;/items/{cartItemId}&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; updateQuantity(
-            @AuthenticationPrincipal CustomUserDetails userDetails,
-            @PathVariable Long cartItemId,
-            @RequestParam int quantity) {
-        CartSummaryResponse summary = cartService.updateQuantity(userDetails.getUserId(), cartItemId, quantity);
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Cart item quantity updated&quot;, summary));
-    }
-
-    @DeleteMapping(&quot;/items/{cartItemId}&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;CartSummaryResponse&gt;&gt; removeFromCart(
-            @AuthenticationPrincipal CustomUserDetails userDetails,
-            @PathVariable Long cartItemId) {
-        CartSummaryResponse summary = cartService.removeFromCart(userDetails.getUserId(), cartItemId);
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Item removed from cart&quot;, summary));
-    }
-
-    @DeleteMapping
-    public ResponseEntity&lt;ApiResponse&lt;Void&gt;&gt; clearCart(
-            @AuthenticationPrincipal CustomUserDetails userDetails) {
-        cartService.clearCart(userDetails.getUserId());
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Cart cleared successfully&quot;, null));
     }
 }
 </pre>
@@ -2205,41 +2861,370 @@ public class OrderServiceImpl implements OrderService {
 }
 </pre>
 
-<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/dashboard/controller/SellerDashboardController.java</div>
-<pre>package com.marketplace.modules.dashboard.controller;
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/product/service/ProductServiceImpl.java</div>
+<pre>package com.marketplace.modules.product.service;
 
-import com.marketplace.common.ApiResponse;
-import com.marketplace.modules.dashboard.dto.SellerDashboardMetrics;
-import com.marketplace.modules.dashboard.service.SellerDashboardService;
-import com.marketplace.security.CustomUserDetails;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.marketplace.exception.BadRequestException;
+import com.marketplace.exception.ResourceNotFoundException;
+import com.marketplace.modules.auth.entity.User;
+import com.marketplace.modules.auth.repository.UserRepository;
+import com.marketplace.modules.inventory.entity.Inventory;
+import com.marketplace.modules.inventory.repository.InventoryRepository;
+import com.marketplace.modules.product.dto.CategoryDto;
+import com.marketplace.modules.product.dto.ProductRequest;
+import com.marketplace.modules.product.dto.ProductResponse;
+import com.marketplace.modules.product.entity.Category;
+import com.marketplace.modules.product.entity.Product;
+import com.marketplace.modules.product.repository.CategoryRepository;
+import com.marketplace.modules.product.repository.ProductRepository;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-@RestController
-@RequestMapping(&quot;/api/seller/dashboard&quot;)
-@PreAuthorize(&quot;hasAuthority(&#x27;ROLE_SELLER&#x27;)&quot;)
-public class SellerDashboardController {
+import java.util.List;
+import java.util.stream.Collectors;
 
-    private final SellerDashboardService dashboardService;
+@Service
+public class ProductServiceImpl implements ProductService {
 
-    public SellerDashboardController(SellerDashboardService dashboardService) {
-        this.dashboardService = dashboardService;
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    private final InventoryRepository inventoryRepository;
+    private final UserRepository userRepository;
+
+    public ProductServiceImpl(ProductRepository productRepository,
+                              CategoryRepository categoryRepository,
+                              InventoryRepository inventoryRepository,
+                              UserRepository userRepository) {
+        this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
+        this.inventoryRepository = inventoryRepository;
+        this.userRepository = userRepository;
     }
 
-    @GetMapping(&quot;/metrics&quot;)
-    public ResponseEntity&lt;ApiResponse&lt;SellerDashboardMetrics&gt;&gt; getDashboardMetrics(
-            @AuthenticationPrincipal CustomUserDetails userDetails) {
-        SellerDashboardMetrics metrics = dashboardService.getSellerMetrics(userDetails.getUserId());
-        return ResponseEntity.ok(ApiResponse.ok(&quot;Seller metrics retrieved successfully&quot;, metrics));
+    @Override
+    @Transactional
+    public ProductResponse createProduct(Long sellerId, ProductRequest request) {
+        if (productRepository.existsBySku(request.getSku())) {
+            throw new BadRequestException(&quot;Product with SKU already exists: &quot; + request.getSku());
+        }
+
+        User seller = userRepository.findById(sellerId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;User&quot;, &quot;id&quot;, sellerId));
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Category&quot;, &quot;id&quot;, request.getCategoryId()));
+
+        Product product = new Product();
+        product.setName(request.getName());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        product.setSku(request.getSku().toUpperCase().trim());
+        product.setImageUrl(request.getImageUrl());
+        product.setCategory(category);
+        product.setSeller(seller);
+        product.setIsActive(1);
+
+        Product savedProduct = productRepository.save(product);
+
+        Inventory inventory = new Inventory(
+                savedProduct,
+                request.getInitialStock() != null ? request.getInitialStock() : 0,
+                request.getLowStockThreshold() != null ? request.getLowStockThreshold() : 5
+        );
+        inventoryRepository.save(inventory);
+
+        return mapToProductResponse(savedProduct, inventory);
+    }
+
+    @Override
+    @Transactional
+    public ProductResponse updateProduct(Long sellerId, Long productId, ProductRequest request) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Product&quot;, &quot;id&quot;, productId));
+
+        if (!product.getSeller().getUserId().equals(sellerId)) {
+            throw new AccessDeniedException(&quot;You are not authorized to update this product&quot;);
+        }
+
+        // Check if SKU changed and already taken
+        String newSku = request.getSku().toUpperCase().trim();
+        if (!product.getSku().equalsIgnoreCase(newSku) &amp;&amp; productRepository.existsBySku(newSku)) {
+            throw new BadRequestException(&quot;SKU is already in use by another product: &quot; + newSku);
+        }
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Category&quot;, &quot;id&quot;, request.getCategoryId()));
+
+        product.setName(request.getName());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        product.setSku(newSku);
+        product.setImageUrl(request.getImageUrl());
+        product.setCategory(category);
+
+        Product updatedProduct = productRepository.save(product);
+
+        Inventory inventory = inventoryRepository.findByProduct_ProductId(productId)
+                .orElseGet(() -&gt; inventoryRepository.save(new Inventory(updatedProduct, 0, 5)));
+
+        if (request.getLowStockThreshold() != null) {
+            inventory.setLowStockThreshold(request.getLowStockThreshold());
+            inventoryRepository.save(inventory);
+        }
+
+        return mapToProductResponse(updatedProduct, inventory);
+    }
+
+    @Override
+    @Transactional
+    public ProductResponse toggleProductStatus(Long sellerId, Long productId) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Product&quot;, &quot;id&quot;, productId));
+
+        if (!product.getSeller().getUserId().equals(sellerId)) {
+            throw new AccessDeniedException(&quot;You are not authorized to modify this product&quot;);
+        }
+
+        int newStatus = (product.getIsActive() != null &amp;&amp; product.getIsActive() == 1) ? 0 : 1;
+        product.setIsActive(newStatus);
+        Product savedProduct = productRepository.save(product);
+
+        Inventory inventory = inventoryRepository.findByProduct_ProductId(productId).orElse(null);
+        return mapToProductResponse(savedProduct, inventory);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ProductResponse getProductById(Long productId) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Product&quot;, &quot;id&quot;, productId));
+
+        Inventory inventory = inventoryRepository.findByProduct_ProductId(productId).orElse(null);
+        return mapToProductResponse(product, inventory);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;ProductResponse&gt; getActiveProducts(Long categoryId, String keyword) {
+        String keywordPattern = (keyword != null &amp;&amp; !keyword.trim().isEmpty())
+                ? &quot;%&quot; + keyword.trim().toLowerCase() + &quot;%&quot;
+                : null;
+        List&lt;Product&gt; products = productRepository.searchActiveProducts(categoryId, keywordPattern);
+
+        return products.stream()
+                .map(p -&gt; {
+                    Inventory inv = inventoryRepository.findByProduct_ProductId(p.getProductId()).orElse(null);
+                    return mapToProductResponse(p, inv);
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;ProductResponse&gt; getSellerProducts(Long sellerId) {
+        List&lt;Product&gt; products = productRepository.findBySeller_UserIdOrderByCreatedAtDesc(sellerId);
+        return products.stream()
+                .map(p -&gt; {
+                    Inventory inv = inventoryRepository.findByProduct_ProductId(p.getProductId()).orElse(null);
+                    return mapToProductResponse(p, inv);
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;CategoryDto&gt; getAllCategories() {
+        return categoryRepository.findByIsActive(1).stream()
+                .map(c -&gt; new CategoryDto(c.getCategoryId(), c.getCategoryName(), c.getDescription()))
+                .collect(Collectors.toList());
+    }
+
+    private ProductResponse mapToProductResponse(Product product, Inventory inventory) {
+        ProductResponse res = new ProductResponse();
+        res.setProductId(product.getProductId());
+        res.setName(product.getName());
+        res.setDescription(product.getDescription());
+        res.setPrice(product.getPrice());
+        res.setSku(product.getSku());
+        res.setImageUrl(product.getImageUrl());
+        res.setIsActive(product.getIsActive());
+        res.setCreatedAt(product.getCreatedAt());
+        res.setUpdatedAt(product.getUpdatedAt());
+
+        if (product.getCategory() != null) {
+            res.setCategoryId(product.getCategory().getCategoryId());
+            res.setCategoryName(product.getCategory().getCategoryName());
+        }
+
+        if (product.getSeller() != null) {
+            res.setSellerId(product.getSeller().getUserId());
+            res.setSellerName(product.getSeller().getFullName());
+        }
+
+        if (inventory != null) {
+            res.setStockQuantity(inventory.getStockQuantity());
+            res.setLowStockThreshold(inventory.getLowStockThreshold());
+            res.setLowStock(inventory.isLowStock());
+        } else {
+            res.setStockQuantity(0);
+            res.setLowStockThreshold(5);
+            res.setLowStock(true);
+        }
+
+        return res;
     }
 }
 </pre>
 
-<h2>6.7 API endpoints</h2>
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/inventory/service/InventoryServiceImpl.java</div>
+<pre>package com.marketplace.modules.inventory.service;
+
+import com.marketplace.exception.InsufficientStockException;
+import com.marketplace.exception.ResourceNotFoundException;
+import com.marketplace.modules.inventory.dto.InventoryResponse;
+import com.marketplace.modules.inventory.dto.StockUpdateRequest;
+import com.marketplace.modules.inventory.entity.Inventory;
+import com.marketplace.modules.inventory.repository.InventoryRepository;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class InventoryServiceImpl implements InventoryService {
+
+    private final InventoryRepository inventoryRepository;
+
+    public InventoryServiceImpl(InventoryRepository inventoryRepository) {
+        this.inventoryRepository = inventoryRepository;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;InventoryResponse&gt; getSellerInventory(Long sellerId) {
+        return inventoryRepository.findAllBySellerId(sellerId).stream()
+                .map(this::mapToInventoryResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;InventoryResponse&gt; getSellerLowStockItems(Long sellerId) {
+        return inventoryRepository.findLowStockBySellerId(sellerId).stream()
+                .map(this::mapToInventoryResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public InventoryResponse updateStock(Long sellerId, Long inventoryId, StockUpdateRequest request) {
+        Inventory inventory = inventoryRepository.findById(inventoryId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Inventory&quot;, &quot;id&quot;, inventoryId));
+
+        if (!inventory.getProduct().getSeller().getUserId().equals(sellerId)) {
+            throw new AccessDeniedException(&quot;You are not authorized to update inventory for this product&quot;);
+        }
+
+        inventory.setStockQuantity(request.getStockQuantity());
+        if (request.getLowStockThreshold() != null) {
+            inventory.setLowStockThreshold(request.getLowStockThreshold());
+        }
+        inventory.setLastRestockedAt(LocalDateTime.now());
+
+        Inventory saved = inventoryRepository.save(inventory);
+        return mapToInventoryResponse(saved);
+    }
+
+    @Override
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public void deductStock(Long productId, int quantity) {
+        Inventory inventory = inventoryRepository.findByProduct_ProductId(productId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Inventory for product&quot;, &quot;productId&quot;, productId));
+
+        if (inventory.getStockQuantity() &lt; quantity) {
+            throw new InsufficientStockException(
+                    inventory.getProduct().getSku(),
+                    inventory.getStockQuantity(),
+                    quantity
+            );
+        }
+
+        inventory.setStockQuantity(inventory.getStockQuantity() - quantity);
+        inventoryRepository.save(inventory);
+    }
+
+    @Override
+    @Transactional
+    public void restoreStock(Long productId, int quantity) {
+        Inventory inventory = inventoryRepository.findByProduct_ProductId(productId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Inventory for product&quot;, &quot;productId&quot;, productId));
+
+        inventory.setStockQuantity(inventory.getStockQuantity() + quantity);
+        inventoryRepository.save(inventory);
+    }
+
+    private InventoryResponse mapToInventoryResponse(Inventory inventory) {
+        InventoryResponse res = new InventoryResponse();
+        res.setInventoryId(inventory.getInventoryId());
+        res.setProductId(inventory.getProduct().getProductId());
+        res.setProductName(inventory.getProduct().getName());
+        res.setSku(inventory.getProduct().getSku());
+        res.setPrice(inventory.getProduct().getPrice());
+        res.setStockQuantity(inventory.getStockQuantity());
+        res.setLowStockThreshold(inventory.getLowStockThreshold());
+        res.setLowStock(inventory.isLowStock());
+        res.setLastRestockedAt(inventory.getLastRestockedAt());
+        return res;
+    }
+}
+</pre>
+
+<div class="code-path">Path: backend/src/main/java/com/marketplace/modules/dashboard/service/SellerDashboardServiceImpl.java</div>
+<pre>package com.marketplace.modules.dashboard.service;
+
+import com.marketplace.modules.dashboard.dto.SellerDashboardMetrics;
+import com.marketplace.modules.inventory.repository.InventoryRepository;
+import com.marketplace.modules.order.repository.OrderRepository;
+import com.marketplace.modules.product.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+
+@Service
+public class SellerDashboardServiceImpl implements SellerDashboardService {
+
+    private final OrderRepository orderRepository;
+    private final ProductRepository productRepository;
+    private final InventoryRepository inventoryRepository;
+
+    public SellerDashboardServiceImpl(OrderRepository orderRepository,
+                                      ProductRepository productRepository,
+                                      InventoryRepository inventoryRepository) {
+        this.orderRepository = orderRepository;
+        this.productRepository = productRepository;
+        this.inventoryRepository = inventoryRepository;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public SellerDashboardMetrics getSellerMetrics(Long sellerId) {
+        BigDecimal totalRevenue = orderRepository.calculateTotalRevenueBySellerId(sellerId);
+        long totalOrders = orderRepository.countOrdersBySellerId(sellerId);
+        long activeProducts = productRepository.countBySeller_UserIdAndIsActive(sellerId, 1);
+        long lowStockCount = inventoryRepository.countLowStockBySellerId(sellerId);
+
+        return new SellerDashboardMetrics(totalRevenue, totalOrders, activeProducts, lowStockCount);
+    }
+}
+</pre>
+
+<h2>6.8 API endpoints</h2>
 <table>
   <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
   <tr><td>POST</td><td>/api/auth/register</td><td>Register a new user (Customer or Seller) with BCrypt password hashing</td></tr>
@@ -2673,6 +3658,216 @@ export class AuthService {
 }
 </pre>
 
+<div class="code-path">Path: frontend/src/app/core/services/product.service.ts</div>
+<pre>import { Injectable } from &#x27;@angular/core&#x27;;
+import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+import { environment } from &#x27;../../../environments/environment&#x27;;
+import { ApiResponse, Category, Product, ProductRequest } from &#x27;../../shared/models/models&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class ProductService {
+  private apiUrl = environment.apiUrl;
+
+  constructor(private http: HttpClient) {}
+
+  // Public Endpoints
+  getActiveProducts(categoryId?: number, keyword?: string): Observable&lt;ApiResponse&lt;Product[]&gt;&gt; {
+    let params = new HttpParams();
+    if (categoryId) {
+      params = params.set(&#x27;categoryId&#x27;, categoryId.toString());
+    }
+    if (keyword &amp;&amp; keyword.trim()) {
+      params = params.set(&#x27;keyword&#x27;, keyword.trim());
+    }
+    return this.http.get&lt;ApiResponse&lt;Product[]&gt;&gt;(`${this.apiUrl}/products`, { params });
+  }
+
+  getProductById(id: number): Observable&lt;ApiResponse&lt;Product&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Product&gt;&gt;(`${this.apiUrl}/products/${id}`);
+  }
+
+  getCategories(): Observable&lt;ApiResponse&lt;Category[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Category[]&gt;&gt;(`${this.apiUrl}/categories`);
+  }
+
+  // Seller Endpoints
+  getSellerProducts(): Observable&lt;ApiResponse&lt;Product[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Product[]&gt;&gt;(`${this.apiUrl}/seller/products`);
+  }
+
+  createProduct(request: ProductRequest): Observable&lt;ApiResponse&lt;Product&gt;&gt; {
+    return this.http.post&lt;ApiResponse&lt;Product&gt;&gt;(`${this.apiUrl}/seller/products`, request);
+  }
+
+  updateProduct(id: number, request: ProductRequest): Observable&lt;ApiResponse&lt;Product&gt;&gt; {
+    return this.http.put&lt;ApiResponse&lt;Product&gt;&gt;(`${this.apiUrl}/seller/products/${id}`, request);
+  }
+
+  toggleProductStatus(id: number): Observable&lt;ApiResponse&lt;Product&gt;&gt; {
+    return this.http.patch&lt;ApiResponse&lt;Product&gt;&gt;(`${this.apiUrl}/seller/products/${id}/status`, {});
+  }
+}
+</pre>
+
+<div class="code-path">Path: frontend/src/app/core/services/cart.service.ts</div>
+<pre>import { Injectable } from &#x27;@angular/core&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { BehaviorSubject, Observable, tap } from &#x27;rxjs&#x27;;
+import { environment } from &#x27;../../../environments/environment&#x27;;
+import { ApiResponse, CartSummary } from &#x27;../../shared/models/models&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class CartService {
+  private apiUrl = `${environment.apiUrl}/cart`;
+  private cartSubject = new BehaviorSubject&lt;CartSummary | null&gt;(null);
+  public cart$ = this.cartSubject.asObservable();
+
+  private cartCountSubject = new BehaviorSubject&lt;number&gt;(0);
+  public cartCount$ = this.cartCountSubject.asObservable();
+
+  constructor(private http: HttpClient) {}
+
+  loadCart(): Observable&lt;ApiResponse&lt;CartSummary&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;CartSummary&gt;&gt;(this.apiUrl).pipe(
+      tap(res =&gt; {
+        if (res.success &amp;&amp; res.data) {
+          this.updateCartState(res.data);
+        }
+      })
+    );
+  }
+
+  addToCart(productId: number, quantity: number = 1): Observable&lt;ApiResponse&lt;CartSummary&gt;&gt; {
+    return this.http.post&lt;ApiResponse&lt;CartSummary&gt;&gt;(`${this.apiUrl}/items`, { productId, quantity }).pipe(
+      tap(res =&gt; {
+        if (res.success &amp;&amp; res.data) {
+          this.updateCartState(res.data);
+        }
+      })
+    );
+  }
+
+  updateQuantity(cartItemId: number, quantity: number): Observable&lt;ApiResponse&lt;CartSummary&gt;&gt; {
+    return this.http.put&lt;ApiResponse&lt;CartSummary&gt;&gt;(`${this.apiUrl}/items/${cartItemId}?quantity=${quantity}`, {}).pipe(
+      tap(res =&gt; {
+        if (res.success &amp;&amp; res.data) {
+          this.updateCartState(res.data);
+        }
+      })
+    );
+  }
+
+  removeFromCart(cartItemId: number): Observable&lt;ApiResponse&lt;CartSummary&gt;&gt; {
+    return this.http.delete&lt;ApiResponse&lt;CartSummary&gt;&gt;(`${this.apiUrl}/items/${cartItemId}`).pipe(
+      tap(res =&gt; {
+        if (res.success &amp;&amp; res.data) {
+          this.updateCartState(res.data);
+        }
+      })
+    );
+  }
+
+  clearCart(): Observable&lt;ApiResponse&lt;void&gt;&gt; {
+    return this.http.delete&lt;ApiResponse&lt;void&gt;&gt;(this.apiUrl).pipe(
+      tap(() =&gt; {
+        this.cartSubject.next(null);
+        this.cartCountSubject.next(0);
+      })
+    );
+  }
+
+  private updateCartState(summary: CartSummary): void {
+    this.cartSubject.next(summary);
+    this.cartCountSubject.next(summary.totalItemCount);
+  }
+
+  resetLocalState(): void {
+    this.cartSubject.next(null);
+    this.cartCountSubject.next(0);
+  }
+}
+</pre>
+
+<div class="code-path">Path: frontend/src/app/core/services/order.service.ts</div>
+<pre>import { Injectable } from &#x27;@angular/core&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+import { environment } from &#x27;../../../environments/environment&#x27;;
+import { ApiResponse, CheckoutRequest, Order } from &#x27;../../shared/models/models&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class OrderService {
+  private apiUrl = `${environment.apiUrl}/orders`;
+
+  constructor(private http: HttpClient) {}
+
+  checkout(request: CheckoutRequest): Observable&lt;ApiResponse&lt;Order&gt;&gt; {
+    return this.http.post&lt;ApiResponse&lt;Order&gt;&gt;(`${this.apiUrl}/checkout`, request);
+  }
+
+  getMyOrders(): Observable&lt;ApiResponse&lt;Order[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Order[]&gt;&gt;(`${this.apiUrl}/my-orders`);
+  }
+
+  getOrderById(orderId: number): Observable&lt;ApiResponse&lt;Order&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Order&gt;&gt;(`${this.apiUrl}/${orderId}`);
+  }
+}
+</pre>
+
+<div class="code-path">Path: frontend/src/app/core/services/seller.service.ts</div>
+<pre>import { Injectable } from &#x27;@angular/core&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { Observable } from &#x27;rxjs&#x27;;
+import { environment } from &#x27;../../../environments/environment&#x27;;
+import { ApiResponse, InventoryItem, Order, SellerDashboardMetrics } from &#x27;../../shared/models/models&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class SellerService {
+  private apiUrl = `${environment.apiUrl}/seller`;
+
+  constructor(private http: HttpClient) {}
+
+  getDashboardMetrics(): Observable&lt;ApiResponse&lt;SellerDashboardMetrics&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;SellerDashboardMetrics&gt;&gt;(`${this.apiUrl}/dashboard/metrics`);
+  }
+
+  getInventory(): Observable&lt;ApiResponse&lt;InventoryItem[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;InventoryItem[]&gt;&gt;(`${this.apiUrl}/inventory`);
+  }
+
+  getLowStockInventory(): Observable&lt;ApiResponse&lt;InventoryItem[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;InventoryItem[]&gt;&gt;(`${this.apiUrl}/inventory/low-stock`);
+  }
+
+  updateStock(inventoryId: number, stockQuantity: number, lowStockThreshold?: number): Observable&lt;ApiResponse&lt;InventoryItem&gt;&gt; {
+    return this.http.put&lt;ApiResponse&lt;InventoryItem&gt;&gt;(`${this.apiUrl}/inventory/${inventoryId}`, {
+      stockQuantity,
+      lowStockThreshold
+    });
+  }
+
+  getSellerOrders(): Observable&lt;ApiResponse&lt;Order[]&gt;&gt; {
+    return this.http.get&lt;ApiResponse&lt;Order[]&gt;&gt;(`${this.apiUrl}/orders`);
+  }
+
+  updateOrderStatus(orderId: number, orderStatus: string): Observable&lt;ApiResponse&lt;Order&gt;&gt; {
+    return this.http.patch&lt;ApiResponse&lt;Order&gt;&gt;(`${this.apiUrl}/orders/${orderId}/status`, {
+      orderStatus
+    });
+  }
+}
+</pre>
+
 <div class="code-path">Path: frontend/src/app/core/interceptors/jwt.interceptor.ts</div>
 <pre>import { Injectable } from &#x27;@angular/core&#x27;;
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from &#x27;@angular/common/http&#x27;;
@@ -2715,6 +3910,36 @@ export class AuthGuard implements CanActivate {
 
     this.router.navigate([&#x27;/auth/login&#x27;], { queryParams: { returnUrl: state.url } });
     return false;
+  }
+}
+</pre>
+
+<div class="code-path">Path: frontend/src/app/core/guards/role.guard.ts</div>
+<pre>import { Injectable } from &#x27;@angular/core&#x27;;
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../services/auth.service&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class RoleGuard implements CanActivate {
+  constructor(private authService: AuthService, private router: Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    const expectedRole = route.data[&#x27;role&#x27;];
+
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate([&#x27;/auth/login&#x27;], { queryParams: { returnUrl: state.url } });
+      return false;
+    }
+
+    if (expectedRole &amp;&amp; !this.authService.hasRole(expectedRole)) {
+      // User is logged in but doesn&#x27;t have the required role
+      this.router.navigate([&#x27;/products&#x27;]);
+      return false;
+    }
+
+    return true;
   }
 }
 </pre>
@@ -4101,9 +5326,7 @@ a:hover {
   color: #166534;
   border: 1px solid #bbf7d0;
 }
-
-
-/* [Remaining utility classes omitted for brevity] */</pre>
+</pre>
 
 <!-- SECTION 8 -->
 <h1>8. Conclusion & Future Scope</h1>
