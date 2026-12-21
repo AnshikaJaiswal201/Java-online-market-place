@@ -79,5 +79,8 @@
       }
     }
   },
-  "defaultProject": "online-marketplace-frontend"
+  "defaultProject": "online-marketplace-frontend",
+  "cli": {
+    "analytics": false
+  }
 }
