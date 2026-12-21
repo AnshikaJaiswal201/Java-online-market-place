@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px; height: 760px; overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #1e1e1e; color: #cccccc;
+    display: flex; flex-direction: column;
+  }
+  .titlebar {
+    height: 32px; background: #323233; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; font-size: 12px; color: #d4d4d4;
+    border-bottom: 1px solid #252526;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .main { flex: 1; display: flex; overflow: hidden; }
+  .actbar {
+    width: 46px; background: #333333; display: flex; flex-direction: column;
+    align-items: center; padding-top: 12px; gap: 18px; color: #858585; font-size: 17px;
+  }
+  .actbar .sel { color: #ffffff; border-left: 2px solid #ffffff; width: 100%; text-align: center; padding: 4px 0; }
+  .sidebar {
+    width: 265px; background: #252526; border-right: 1px solid #1e1e1e;
+    display: flex; flex-direction: column; font-size: 12px;
+  }
+  .side-hdr {
+    padding: 9px 14px; font-size: 11px; letter-spacing: 0.6px; font-weight: 600;
+    color: #bbbbbb; text-transform: uppercase;
+  }
+  .ws-hdr {
+    padding: 5px 12px; font-weight: 700; font-size: 11px; background: #2d2d30; color: #e2e8f0;
+  }
+  .tree-item {
+    padding: 4px 10px; display: flex; align-items: center; gap: 7px;
+    font-size: 12px; color: #cccccc; white-space: nowrap; overflow: hidden;
+  }
+  .tree-item.active { background: #37373d; color: #ffffff; font-weight: 600; }
+  .tbadge { font-size: 10px; font-weight: 700; min-width: 18px; text-align: center; }
+  .badge-java { color: #f97316; }
+  .badge-ts { color: #38bdf8; }
+  .badge-sql { color: #facc15; }
+  .editor-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .tabs {
+    height: 35px; background: #252526; display: flex; align-items: center;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .tab {
+    height: 100%; padding: 0 16px; display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; background: #1e1e1e; color: #ffffff;
+    border-top: 2px solid #007acc; border-right: 1px solid #252526;
+  }
+  .crumb {
+    height: 24px; background: #1e1e1e; padding: 3px 16px; font-size: 11.5px; color: #9ca3af;
+    border-bottom: 1px solid #2d2d30;
+  }
+  .code-pane {
+    flex: 1; padding: 10px 14px; overflow: hidden;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 12.5px; line-height: 1.46; color: #d4d4d4;
+  }
+  .code-row { display: flex; white-space: pre; }
+  .ln { width: 42px; text-align: right; padding-right: 16px; color: #858585; user-select: none; }
+  .kw { color: #569cd6; font-weight: 600; }
+  .ann { color: #dcdcaa; }
+  .cmt { color: #6a9955; font-style: italic; }
+  .terminal {
+    height: 155px; background: #18181b; border-top: 1px solid #3c3c3c;
+    display: flex; flex-direction: column;
+  }
+  .term-tabs {
+    height: 28px; padding: 0 14px; display: flex; align-items: center; gap: 20px;
+    font-size: 11px; color: #9ca3af; border-bottom: 1px solid #27272a;
+  }
+  .term-tabs .t-active { color: #ffffff; border-bottom: 1.5px solid #007acc; padding: 5px 0; font-weight: 600; }
+  .term-body {
+    padding: 8px 14px; font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11.5px; line-height: 1.45; color: #86efac;
+  }
+  .statusbar {
+    height: 22px; background: #007acc; color: #ffffff; font-size: 11px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#22c55e"></span></div>
+    <div>SecurityConfig.java — Minor Project — Visual Studio Code</div>
+    <div>Online Market Place</div>
+  </div>
+  <div class="main">
+    <div class="actbar"><div class="sel">📄</div><div>🔍</div><div>🌿</div><div>▶</div></div>
+    <div class="sidebar">
+      <div class="side-hdr">Explorer</div>
+      <div class="ws-hdr">▾ MINOR PROJECT (SHOPVERSE)</div>
+      <div class="tree-item" style="padding-left:12px"><span class="tbadge badge-folder">📁</span><span>backend/src/main/java/com/marketplace</span></div><div class="tree-item active" style="padding-left:26px"><span class="tbadge badge-java">J</span><span>config/SecurityConfig.java</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-java">J</span><span>security/JwtTokenProvider.java</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-java">J</span><span>modules/auth/AuthController.java</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-java">J</span><span>modules/order/OrderServiceImpl.java</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-java">J</span><span>modules/inventory/InventoryServiceImpl.java</span></div><div class="tree-item" style="padding-left:12px"><span class="tbadge badge-folder">📁</span><span>frontend/src/app</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-ts">TS</span><span>app-routing.module.ts</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-ts">TS</span><span>core/interceptors/jwt.interceptor.ts</span></div><div class="tree-item" style="padding-left:26px"><span class="tbadge badge-ts">TS</span><span>core/guards/role.guard.ts</span></div><div class="tree-item" style="padding-left:12px"><span class="tbadge badge-sql">SQL</span><span>database/mysql_schema.sql</span></div>
+    </div>
+    <div class="editor-area">
+      <div class="tabs"><div class="tab">SecurityConfig.java &nbsp;×</div></div>
+      <div class="crumb">backend &gt; src &gt; main &gt; java &gt; com &gt; marketplace &gt; config &gt; SecurityConfig.java</div>
+      <div class="code-pane"><div class="code-row"><span class="ln">1</span><span class="src"><span class="kw">package </span>com.marketplace.config;</span></div><div class="code-row"><span class="ln">2</span><span class="src">&nbsp;</span></div><div class="code-row"><span class="ln">3</span><span class="src"><span class="kw">import </span>com.marketplace.security.JwtAuthenticationEntryPoint;</span></div><div class="code-row"><span class="ln">4</span><span class="src"><span class="kw">import </span>com.marketplace.security.JwtAuthenticationFilter;</span></div><div class="code-row"><span class="ln">5</span><span class="src"><span class="kw">import </span>org.springframework.context.annotation.Bean;</span></div><div class="code-row"><span class="ln">6</span><span class="src"><span class="kw">import </span>org.springframework.context.annotation.Configuration;</span></div><div class="code-row"><span class="ln">7</span><span class="src"><span class="kw">import </span>org.springframework.http.HttpMethod;</span></div><div class="code-row"><span class="ln">8</span><span class="src"><span class="kw">import </span>org.springframework.security.authentication.AuthenticationManager;</span></div><div class="code-row"><span class="ln">9</span><span class="src"><span class="kw">import </span>org.springframework.security.config.Customizer;</span></div><div class="code-row"><span class="ln">10</span><span class="src"><span class="kw">import </span>org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;</span></div><div class="code-row"><span class="ln">11</span><span class="src"><span class="kw">import </span>org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;</span></div><div class="code-row"><span class="ln">12</span><span class="src"><span class="kw">import </span>org.springframework.security.config.annotation.web.builders.HttpSecurity;</span></div><div class="code-row"><span class="ln">13</span><span class="src"><span class="kw">import </span>org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;</span></div><div class="code-row"><span class="ln">14</span><span class="src"><span class="kw">import </span>org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;</span></div><div class="code-row"><span class="ln">15</span><span class="src"><span class="kw">import </span>org.springframework.security.config.http.SessionCreationPolicy;</span></div><div class="code-row"><span class="ln">16</span><span class="src"><span class="kw">import </span>org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;</span></div><div class="code-row"><span class="ln">17</span><span class="src"><span class="kw">import </span>org.springframework.security.crypto.password.PasswordEncoder;</span></div><div class="code-row"><span class="ln">18</span><span class="src"><span class="kw">import </span>org.springframework.security.web.SecurityFilterChain;</span></div><div class="code-row"><span class="ln">19</span><span class="src"><span class="kw">import </span>org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;</span></div><div class="code-row"><span class="ln">20</span><span class="src">&nbsp;</span></div><div class="code-row"><span class="ln">21</span><span class="src"><span class="ann">@Configuration</span></span></div><div class="code-row"><span class="ln">22</span><span class="src"><span class="ann">@EnableWebSecurity</span></span></div><div class="code-row"><span class="ln">23</span><span class="src"><span class="ann">@EnableMethodSecurity</span></span></div><div class="code-row"><span class="ln">24</span><span class="src"><span class="kw">public </span><span class="kw">class </span>SecurityConfig {</span></div><div class="code-row"><span class="ln">25</span><span class="src">&nbsp;</span></div><div class="code-row"><span class="ln">26</span><span class="src">    <span class="kw">private </span>final JwtAuthenticationEntryPoint unauthorizedHandler;</span></div></div>
+      <div class="terminal">
+        <div class="term-tabs"><span>PROBLEMS</span><span>OUTPUT</span><span class="t-active">TERMINAL</span></div>
+        <div class="term-body">$ mvn spring-boot:run<br>[INFO] Tomcat started on port 8080 (http) with context path &#x27;&#x27;<br>[INFO] Started MarketplaceApplication in 3.412 seconds<br>SecurityFilterChain configured: STATELESS JWT + BCryptPasswordEncoder</div>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar">
+    <div>main* &nbsp;|&nbsp; ✓ 0 Errors, 0 Warnings</div>
+    <div>Ln 1, Col 1 &nbsp;|&nbsp; UTF-8 &nbsp;|&nbsp; Java 17</div>
+  </div>
+</body>
+</html>
